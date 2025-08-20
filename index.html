@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Link</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Courier New", monospace;
+      background: url("https://telegra.ph/file/9d23624b3bc029a35967b.png") no-repeat center center;
+      background-size: cover; 
+      color: #00ff00;
+      overflow: hidden;
+    }
+
+    .box {
+      position: relative;
+      z-index: 1;
+      background: rgba(0, 0, 0, 0.75);
+      padding: 40px;
+      border: 2px solid #00ff00;
+      border-radius: 12px;
+      box-shadow: 0 0 25px #00ff00;
+      text-align: center;
+      max-width: 90%;
+      width: 600px;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 15px 30px;
+      background: #00ff00;
+      color: black;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 20px;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: black;
+      color: #00ff00;
+      border: 2px solid #00ff00;
+    }
+
+    .hidden { display: none; }
+
+    #countdown {
+      font-size: 60px;
+      color: red;
+      margin-top: 25px;
+    }
+
+    .report {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 20px;
+      color: #ff4444;
+      font-weight: bold;
+    }
+
+    .report img {
+      width: 25px;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    .inline {
+      display: inline-block;
+      font-size: 16px;
+      margin: 5px 10px;
+    }
+
+    /* 📱 Responsive */
+    @media (max-width: 768px) {
+      .box {
+        padding: 20px;
+        width: 95%;
+      }
+      button {
+        font-size: 16px;
+        padding: 10px 18px;
+      }
+      #countdown {
+        font-size: 45px;
+      }
+      .report {
+        font-size: 16px;
+      }
+      .report img {
+        width: 18px;
+      }
+      .inline {
+        font-size: 14px;
+        margin: 3px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="box" id="step1">
+    <h2>Saidalining barcha yasagan saytlarini tomosha qilmoqchimisiz?</h2>
+    <button onclick="startPrank()">Saytga o'tish</button>
+  </div>
+
+  <div class="box hidden" id="step2">
+    <h2>Sizning barcha ma'lumotlaringiz <span style="color:red;">ko‘chirilmoqda...</span></h2>
+    <h1 id="countdown">3</h1>
+  </div>
+
+  <div class="box hidden" id="step3">
+    <div class="report" id="report"></div>
+  </div>
+
+  <script>
+    function startPrank() {
+      document.getElementById("step1").classList.add("hidden");
+      document.getElementById("step2").classList.remove("hidden");
+
+      let count = 3;
+      let timer = setInterval(() => {
+        count--;
+        document.getElementById("countdown").innerText = count;
+        if (count === 0) {
+          clearInterval(timer);
+          document.getElementById("step2").classList.add("hidden");
+          document.getElementById("step3").classList.remove("hidden");
+          fakeReport();
+        }
+      }, 1000);
+    }
+
+    function fakeReport() {
+      const reportEl = document.getElementById("report");
+
+      // Bir qatorda chiqadigan yozuv
+      reportEl.innerHTML += `
+        <div class="inline">⚠️<img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png"> Telegram: 253 ta chat va kantaktlar nusxalandi</div><br>
+        <div class="inline">⚠️<img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"> Instagram: 187 ta rasm olindi</div><br><br>`;
+
+      const fakeData = [
+        '⚠️💻 Qurilmangiz to‘liq nazorat ostiga olindi ⚠️',
+        '⚠️📷 Galereya: 942 ta media fayl va video saqlandi ⚠️',
+        '⚠️📞 Kontaktlar: 315 ta raqam yuklab olindi ⚠️'
+      ];
+
+      let i = 0;
+      let interval = setInterval(() => {
+        if (i < fakeData.length) {
+          reportEl.innerHTML += "➤ " + fakeData[i] + "<br>";
+          i++;
+        } else {
+            
+          clearInterval(interval);
+          reportEl.innerHTML += "<br><span style='color:#00ff00;'>📱 Telefon mutlaqo to‘liq nusxalandi ✅</span><br>";
+          setTimeout(() => {
+            window.location.href = "https://www.youtube.com/"; // 🔥 Shu yerga xoxlagan linkingni qo'y
+          }, 1500);
+        }
+      }, 1200);
+    }
+  </script>
+</body>
+</html>
